@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>W Chat Ultimate</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="joinScreen" class="screen center-screen">
+      <div class="join-card panel">
+        <h1>W Chat Ultimate</h1>
+        <p>صور + GIFs + إيموجيز + حفظ بيانات</p>
+
+        <label class="upload-box">
+          <span>صورة البروفايل</span>
+          <input id="avatarInput" type="file" accept="image/*" />
+        </label>
+
+        <img id="joinAvatarPreview" class="avatar large" alt="avatar" />
+
+        <input id="nameInput" type="text" placeholder="اكتب اسمك" maxlength="24" />
+        <input id="ownerPasswordInput" class="hidden" type="password" placeholder="باسورد Wegza" maxlength="32" />
+        <button id="joinBtn">دخول</button>
+        <p id="joinError" class="error"></p>
+      </div>
+    </div>
+
+    <div id="app" class="hidden app-layout">
+      <aside class="sidebar panel">
+        <div class="sidebar-section">
+          <img id="myAvatar" class="avatar" alt="my avatar" />
+          <div class="label">حسابك</div>
+          <div id="meName" class="strong"></div>
+          <span id="meBadge" class="badge"></span>
+
+          <label class="upload-box small">
+            <span>تغيير الصورة</span>
+            <input id="changeAvatarInput" type="file" accept="image/*" />
+          </label>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-title">مثبت</div>
+          <div id="pinsList" class="list small-list"></div>
+        </div>
+
+        <div class="sidebar-section grow">
+          <div class="row between center gap8">
+            <div class="section-title">الأعضاء</div>
+            <span id="onlineCount" class="tiny-pill">0</span>
+          </div>
+          <input id="userSearch" type="text" placeholder="ابحث عن عضو" />
+          <div id="usersList" class="list"></div>
+        </div>
+      </aside>
+
+      <main class="chat-area panel">
+        <header class="chat-header">
+          <div>
+            <div id="chatTitle" class="strong">الشات العام</div>
+            <div id="chatSubTitle" class="label">محادثة عامة مباشرة</div>
+          </div>
+          <div class="row gap8">
+            <button id="publicTabBtn" class="tab-btn active">عام</button>
+            <button id="privateTabBtn" class="tab-btn">خاص</button>
+          </div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+        <div id="typingBox" class="typing"></div>
+
+        <footer class="composer">
+          <div id="replyPreview" class="reply-preview hidden"></div>
+
+          <div class="emoji-bar">
+            <button class="emoji-btn" data-emoji="😀">😀</button>
+            <button class="emoji-btn" data-emoji="😂">😂</button>
+            <button class="emoji-btn" data-emoji="🔥">🔥</button>
+            <button class="emoji-btn" data-emoji="❤️">❤️</button>
+            <button class="emoji-btn" data-emoji="👍">👍</button>
+            <button class="emoji-btn" data-emoji="🥶">🥶</button>
+          </div>
+
+          <div class="row gap8">
+            <input id="messageInput" type="text" placeholder="اكتب رسالتك" maxlength="800" />
+            <button id="sendBtn">إرسال</button>
+          </div>
+
+          <div class="row gap8 top-gap">
+            <label class="upload-box small grow-inline">
+              <span>إرسال صورة</span>
+              <input id="messageImageInput" type="file" accept="image/*" />
+            </label>
+            <input id="gifInput" type="text" placeholder="حط رابط GIF مباشر" />
+          </div>
+
+          <p id="statusBar" class="status"></p>
+        </footer>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

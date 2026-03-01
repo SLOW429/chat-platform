@@ -1,0 +1,248 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(160deg, #090d1b, #121a33);
+  color: #eef2ff;
+}
+
+.hidden { display: none !important; }
+
+.center-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  backdrop-filter: blur(10px);
+}
+
+.join-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px;
+}
+
+input, button {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.error {
+  color: #fca5a5;
+  min-height: 20px;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.sidebar, .chat-area {
+  padding: 16px;
+}
+
+.sidebar { display: flex; flex-direction: column; }
+.sidebar-section { margin-bottom: 14px; }
+.grow { flex: 1; }
+
+.row { display: flex; }
+.between { justify-content: space-between; }
+.center { align-items: center; }
+.gap8 { gap: 8px; }
+.top-gap { margin-top: 8px; }
+.grow-inline { flex: 1; }
+
+.label { color: #a5b4fc; font-size: 12px; }
+.strong { font-weight: 700; font-size: 18px; }
+
+.badge, .tiny-pill {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(99,102,241,0.16);
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.small-list { max-height: 180px; }
+
+.user-card, .pin-card, .message-card {
+  border-radius: 16px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+}
+
+.user-card.active {
+  border-color: rgba(59,130,246,0.5);
+  background: rgba(59,130,246,0.12);
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tab-btn {
+  width: auto;
+  padding: 10px 14px;
+}
+
+.tab-btn.active {
+  background: rgba(59,130,246,0.25);
+  border-color: rgba(59,130,246,0.5);
+}
+
+.messages {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 2px;
+}
+
+.message-card.self {
+  background: rgba(34,197,94,0.10);
+  border-color: rgba(34,197,94,0.25);
+}
+
+.message-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.message-meta, .message-actions, .reaction-row, .emoji-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.action-btn, .emoji-btn, .react-btn {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.typing, .status {
+  min-height: 20px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.composer {
+  margin-top: 10px;
+}
+
+.reply-preview {
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  font-size: 12px;
+}
+
+.reply-preview button {
+  width: auto;
+  padding: 4px 8px;
+  margin-inline-start: 8px;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+  background: rgba(255,255,255,0.08);
+}
+
+.avatar.small {
+  width: 38px;
+  height: 38px;
+  margin: 0;
+}
+
+.avatar.large {
+  width: 90px;
+  height: 90px;
+  margin: 12px auto;
+}
+
+.message-media {
+  margin-top: 8px;
+  max-width: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.message-media img {
+  display: block;
+  width: 100%;
+}
+
+.upload-box {
+  display: block;
+  margin: 10px 0;
+  font-size: 12px;
+}
+
+.upload-box.small {
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { order: 2; }
+  .chat-area { order: 1; min-height: 70vh; }
+}
