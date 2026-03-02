@@ -3,24 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>W Chat Ultimate</title>
+    <title>Competitive Chat</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <div id="joinScreen" class="screen center-screen">
       <div class="join-card panel">
-        <h1>W Chat Ultimate</h1>
-        <p>صور + GIFs + إيموجيز + حفظ بيانات</p>
-
-        <label class="upload-box">
-          <span>صورة البروفايل</span>
-          <input id="avatarInput" type="file" accept="image/*" />
-        </label>
-
-        <img id="joinAvatarPreview" class="avatar large" alt="avatar" />
-
+        <h1>منصة شات قوية</h1>
+        <p>أي حد يقدر يدخل، لكن Wegza محمي بباسورد.</p>
         <input id="nameInput" type="text" placeholder="اكتب اسمك" maxlength="24" />
-        <input id="ownerPasswordInput" class="hidden" type="password" placeholder="باسورد Wegza" maxlength="32" />
+        <input
+          id="ownerPasswordInput"
+          class="hidden"
+          type="password"
+          placeholder="باسورد Wegza"
+          maxlength="32"
+        />
         <button id="joinBtn">دخول</button>
         <p id="joinError" class="error"></p>
       </div>
@@ -29,15 +27,27 @@
     <div id="app" class="hidden app-layout">
       <aside class="sidebar panel">
         <div class="sidebar-section">
-          <img id="myAvatar" class="avatar" alt="my avatar" />
-          <div class="label">حسابك</div>
-          <div id="meName" class="strong"></div>
-          <span id="meBadge" class="badge"></span>
+          <div class="row between center">
+            <div>
+              <div class="label">حسابك</div>
+              <div id="meName" class="strong"></div>
+            </div>
+            <span id="meBadge" class="badge"></span>
+          </div>
+        </div>
 
-          <label class="upload-box small">
-            <span>تغيير الصورة</span>
-            <input id="changeAvatarInput" type="file" accept="image/*" />
-          </label>
+        <div id="ownerPanel" class="sidebar-section hidden">
+          <div class="section-title">لوحة الونير</div>
+          <input id="adminTargetInput" type="text" placeholder="اسم العضو" />
+          <select id="badgeSelect"></select>
+          <div class="message-actions" style="margin-top:10px;">
+            <button class="action-btn" id="setBadgeBtn">تعيين شارة</button>
+            <button class="action-btn" id="muteBtn">كتم</button>
+            <button class="action-btn" id="unmuteBtn">فك كتم</button>
+            <button class="action-btn" id="kickBtn">طرد</button>
+            <button class="action-btn" id="banBtn">حظر</button>
+            <button class="action-btn" id="unbanBtn">فك حظر</button>
+          </div>
         </div>
 
         <div class="sidebar-section">
@@ -72,29 +82,10 @@
 
         <footer class="composer">
           <div id="replyPreview" class="reply-preview hidden"></div>
-
-          <div class="emoji-bar">
-            <button class="emoji-btn" data-emoji="😀">😀</button>
-            <button class="emoji-btn" data-emoji="😂">😂</button>
-            <button class="emoji-btn" data-emoji="🔥">🔥</button>
-            <button class="emoji-btn" data-emoji="❤️">❤️</button>
-            <button class="emoji-btn" data-emoji="👍">👍</button>
-            <button class="emoji-btn" data-emoji="🥶">🥶</button>
-          </div>
-
           <div class="row gap8">
-            <input id="messageInput" type="text" placeholder="اكتب رسالتك" maxlength="800" />
+            <input id="messageInput" type="text" placeholder="اكتب رسالتك" maxlength="500" />
             <button id="sendBtn">إرسال</button>
           </div>
-
-          <div class="row gap8 top-gap">
-            <label class="upload-box small grow-inline">
-              <span>إرسال صورة</span>
-              <input id="messageImageInput" type="file" accept="image/*" />
-            </label>
-            <input id="gifInput" type="text" placeholder="حط رابط GIF مباشر" />
-          </div>
-
           <p id="statusBar" class="status"></p>
         </footer>
       </main>
