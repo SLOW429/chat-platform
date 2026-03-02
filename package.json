@@ -1,10 +1,11 @@
 {
-  "name": "wchat-ultimate",
+  "name": "competitive-chat-app",
   "version": "1.0.0",
-  "description": "Ultimate real-time chat with persistence, images, gifs, avatars and reactions",
+  "description": "Real-time public/private chat with Node.js and Socket.IO",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
     "express": "^4.21.2",
